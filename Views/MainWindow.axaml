@@ -1,0 +1,71 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:RiotReport.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="RiotReport.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="RiotReport">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid Width="546" Height="436" >
+        <Grid.Background>
+            <SolidColorBrush Color="{DynamicResource Theme_TextColor}" />
+        </Grid.Background>
+        
+        <TextBlock Text="REPORTAR USUARIO DE RIOT" FontSize="22" Margin="32,48,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Height="24" FontWeight="Bold" >
+            <TextBlock.Foreground>
+                <SolidColorBrush Color="{DynamicResource Theme_BackgroundColor}" />
+            </TextBlock.Foreground>
+        </TextBlock>
+        <Grid Margin="32,104,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="312" Height="40" Background="Red" >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="210" />
+            </Grid.ColumnDefinitions>
+            <TextBlock FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" Height="24" Text="Usuario reportado" />
+            <ComboBox Grid.Column="1" Padding="6,4" FontSize="13" >
+                <ComboBoxItem Content="Martin" IsSelected="True" />
+                <ComboBoxItem Content="Martin" />
+                <ComboBoxItem Content="Opción personalizada" />
+            </ComboBox>
+        </Grid>
+        <Grid Margin="32,168,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="496" Height="120" Background="Red" >
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="100" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="Motivo del reporte" FontSize="14" HorizontalAlignment="Left" VerticalAlignment="Center" Height="24" />
+            <TextBox Text="Motivo" Grid.Row="1" VerticalAlignment="Top" Height="96" />
+        </Grid>
+        <Grid Margin="32,296,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="496" Height="24" >
+            <Grid.Background>
+                <SolidColorBrush Color="{DynamicResource Theme_TextColor}" />
+            </Grid.Background>
+            <CheckBox Content="Solicitar baneo perma para el delincuente" HorizontalAlignment="Left" VerticalAlignment="Center" Width="330" Height="32" >
+                <CheckBox.Foreground>
+                    <SolidColorBrush Color="{DynamicResource Theme_BackgroundColor}" />
+                </CheckBox.Foreground>
+            </CheckBox>
+        </Grid>
+        <Grid Margin="32,336,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="496" Height="72" >
+            <Grid.Background>
+                <SolidColorBrush Color="{DynamicResource Theme_TextColor}" />
+            </Grid.Background>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <DatePicker HorizontalAlignment="Left" VerticalAlignment="Center" Width="120" Height="32" />
+            <Button Content="REPORTAR" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1" Width="88" Height="32" Background="#FFFA0F0F" />
+        </Grid>
+    </Grid>
+
+</Window>
